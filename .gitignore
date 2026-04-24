@@ -1,0 +1,45 @@
+# Game files (Steam managed)
+BUNNY GARDEN 2.exe
+BUNNY GARDEN 2_Data/
+MonoBleedingEdge/
+UnityPlayer.dll
+UnityCrashHandler64.exe
+WinPixEventRuntime.dll
+Save/
+
+# BepInEx runtime files
+BepInEx/core/
+BepInEx/config/
+BepInEx/patchers/
+BepInEx/cache/
+BepInEx/LogOutput.log
+winhttp.dll
+doorstop_config.ini
+.doorstop_version
+changelog.txt
+
+!BepInEx/plugins/
+
+# Build artifacts
+ModTools/CheatMod/bin/
+ModTools/CheatMod/obj/
+ModTools/BepInEx_win_x64.zip
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# Cursor agent files
+agent-tools/
+agent-transcripts/
+mcps/
+terminals/
+
+# Temp files
+*.txt
+*.ps1
+!ModTools/**/*.ps1
+D3D12/
+DlcBundles/
+BepInEx/plugins/*.dll
