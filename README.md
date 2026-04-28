@@ -1,55 +1,61 @@
-# BUNNY GARDEN 2 Cheat Mod
+# BUNNY GARDEN 2 - Cheat Mod
 
-BepInEx + Harmony cheat mod for BUNNY GARDEN 2.
+BUNNY GARDEN 2 用の非公式 BepInEx チートプラグインです。
 
-## Features
+## 機能
 
-### Always-On (Harmony Patches)
-| Patch | Effect |
-|-------|--------|
-| **SpendMoney** | Spending money **adds** it instead |
-| **GetMoney** | Money always returns 9,999,999,999 |
-| **IsDayOverByGamble** | Gambling never ends for the day |
-| **IsCloseBar** | Bar never closes |
-| **Initialize** | Starting money set to max |
+| キー | 機能 |
+|------|------|
+| Ctrl+F1 | 所持金MAX (9,999,999,999) |
+| Ctrl+F2 | 全キャラ好感度MAX |
+| Ctrl+F3 | バー無料 / VIP無料 |
+| Ctrl+F4 | ギャンブル回数リセット |
+| Ctrl+F5 | ギャラリー解放 |
+| Ctrl+F6 | 酔い覚まし |
+| Ctrl+F7 | Steam実績全解除 |
+| Ctrl+F8 | Steam実績全クリア |
+| Ctrl+F9 | フルアンロック (上記全部) |
+| Ctrl+F10 | ヘルプ表示切替 |
+| Ctrl+F11 | 好感度トラッカー表示切替 |
+| Ctrl+F12 | アイテム色分け表示切替 |
 
-### Hotkeys
-| Key | Function |
-|-----|----------|
-| **F1** | Set money to 9,999,999,999 |
-| **F2** | Max likability (all 6 characters) |
-| **F3** | Free bar (reset charges + VIP available) |
-| **F4** | Reset gambling count |
-| **F5** | Unlock gallery / CG / ASMR |
-| **F6** | Sober up (drunk = 0 for all) |
-| **F7** | Unlock Steam achievements |
-| **F9** | FULL UNLOCK (all at once) |
-| **F10** | Toggle help overlay |
+### 常時有効
 
-### Characters
-Kana, Rin, Miuka, Erisa, Kuon, Luna
+- お金を使うと逆に増える (SpendMoney → AddMoney)
+- バーが閉まらない / ギャンブル無制限
+- ドリンク・フード選択画面で好み色分け表示 (緑=好き / 黄=流行 / 赤=嫌い)
+- 会話選択肢に正解マーク表示 (★=好感度UP / ▼=好感度DOWN)
 
-### Costumes
-Uniform, Casual, SwimWear, Babydoll, Shirt, Bunnygirl, DLC01-DLC10
+### 好感度トラッカー
 
-## Quick Setup
+画面右上にリアルタイムで6キャラの好感度バーを表示。好感度上昇時にはポップアップで変動量と効果を表示します。
 
-```powershell
-cd "d:\SteamLibrary\steamapps\common\BUNNY GARDEN 2\ModTools"
-.\setup_bepinex.ps1
+## 技術スタック
+
+- C# / .NET Standard 2.1
+- [BepInEx 5](https://github.com/BepInEx/BepInEx) (Unity Mono)
+- [HarmonyX](https://github.com/BepInEx/HarmonyX) によるランタイムパッチ
+- Unity IMGUI によるオーバーレイ UI
+- Unity Input System 対応
+
+## ビルド
+
+```bash
+dotnet build ModTools/CheatMod/CheatMod.csproj -c Release
 ```
 
-## Manual Setup
+出力先: `ModTools/CheatMod/bin/Release/netstandard2.1/BunnyGarden2Cheat.dll`
 
-1. Install [BepInEx 5.4.23.2 (x64)](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.2) to game root
-2. Build: `dotnet build -c Release` in `ModTools\CheatMod\`
-3. Copy `bin\Release\netstandard2.1\BunnyGarden2Cheat.dll` to `BepInEx\plugins\`
-4. Launch game, press F10
+## インストール
 
-## Technical Details
+1. [BepInEx 5](https://github.com/BepInEx/BepInEx/releases) をゲームディレクトリに導入
+2. ビルドした `BunnyGarden2Cheat.dll` を `BepInEx/plugins/` に配置
+3. ゲームを起動し、Ctrl+F10 でヘルプを確認
 
-- **Engine:** Unity (Mono), Input System
-- **Mod Loader:** BepInEx 5.4.x + Harmony 2.x
-- **Target:** `GB.Game.GameData` (money, likability, bar, gambling, drunk)
-- **Save:** `GB.Save.SaveData` (CG, ASMR, minigame unlocks)
-- **Serialization:** MessagePack
+## ダウンロード
+
+[Releases](../../releases) からビルド済み DLL をダウンロードできます。
+
+## 免責事項
+
+本プロジェクトは非公式のファンメイドMODであり、ゲーム開発元とは一切関係ありません。自己責任でご利用ください。
