@@ -21,23 +21,26 @@ namespace BunnyGarden2Cheat
 
         private const long MAX_MONEY = 9_999_999_999L;
 
-        private static bool KeyPressed(Key key)
+        private static bool CtrlKeyPressed(Key key)
         {
             var kb = Keyboard.current;
-            return kb != null && kb[key].wasPressedThisFrame;
+            if (kb == null) return false;
+            bool ctrl = kb.leftCtrlKey.isPressed || kb.rightCtrlKey.isPressed;
+            return ctrl && kb[key].wasPressedThisFrame;
         }
 
         private void Update()
         {
-            if (KeyPressed(Key.F1))  { ApplyMaxMoney();         ShowMsg("MONEY MAX! (9,999,999,999)"); }
-            if (KeyPressed(Key.F2))  { ApplyMaxLikability();    ShowMsg("ALL LIKABILITY MAX!"); }
-            if (KeyPressed(Key.F3))  { ApplyFreeBar();          ShowMsg("BAR CHARGES RESET / VIP FREE!"); }
-            if (KeyPressed(Key.F4))  { ApplyResetGamble();      ShowMsg("GAMBLING COUNT RESET!"); }
-            if (KeyPressed(Key.F5))  { ApplyUnlockGallery();    ShowMsg("GALLERY / CG / ASMR UNLOCKED!"); }
-            if (KeyPressed(Key.F6))  { ApplySoberUp();          ShowMsg("SOBER UP! DRUNK = 0"); }
-            if (KeyPressed(Key.F7))  { UnlockSteamAchievements(); ShowMsg("STEAM ACHIEVEMENTS UNLOCKED!"); }
-            if (KeyPressed(Key.F9))  { ApplyFullUnlock();        ShowMsg("=== FULL UNLOCK ==="); }
-            if (KeyPressed(Key.F10)) { _showHelp = !_showHelp; }
+            if (CtrlKeyPressed(Key.F1))  { ApplyMaxMoney();           ShowMsg("MONEY MAX! (9,999,999,999)"); }
+            if (CtrlKeyPressed(Key.F2))  { ApplyMaxLikability();      ShowMsg("ALL LIKABILITY MAX!"); }
+            if (CtrlKeyPressed(Key.F3))  { ApplyFreeBar();            ShowMsg("BAR CHARGES RESET / VIP FREE!"); }
+            if (CtrlKeyPressed(Key.F4))  { ApplyResetGamble();        ShowMsg("GAMBLING COUNT RESET!"); }
+            if (CtrlKeyPressed(Key.F5))  { ApplyUnlockGallery();      ShowMsg("GALLERY / CG / ASMR UNLOCKED!"); }
+            if (CtrlKeyPressed(Key.F6))  { ApplySoberUp();            ShowMsg("SOBER UP! DRUNK = 0"); }
+            if (CtrlKeyPressed(Key.F7))  { UnlockSteamAchievements(); ShowMsg("STEAM ACHIEVEMENTS UNLOCKED!"); }
+            if (CtrlKeyPressed(Key.F8))  { ClearSteamAchievements();  ShowMsg("STEAM ACHIEVEMENTS CLEARED!"); }
+            if (CtrlKeyPressed(Key.F9))  { ApplyFullUnlock();         ShowMsg("=== FULL UNLOCK ==="); }
+            if (CtrlKeyPressed(Key.F10)) { _showHelp = !_showHelp; }
 
             if (_msgTimer > 0f) _msgTimer -= Time.unscaledDeltaTime;
         }
@@ -48,25 +51,26 @@ namespace BunnyGarden2Cheat
 
             if (_showHelp)
             {
-                GUI.Box(new Rect(8, 8, 460, 290), "");
-                GUI.Label(new Rect(18, 12, 440, 30), "Bunny Garden 2 Cheat", _titleStyle);
+                GUI.Box(new Rect(8, 8, 500, 320), "");
+                GUI.Label(new Rect(18, 12, 480, 30), "Bunny Garden 2 Cheat", _titleStyle);
 
                 float y = 48;
-                Line(ref y, "F1",  "Max Money (9,999,999,999)");
-                Line(ref y, "F2",  "Max Likability (all characters)");
-                Line(ref y, "F3",  "Free Bar (reset charges + VIP)");
-                Line(ref y, "F4",  "Reset Gambling Count");
-                Line(ref y, "F5",  "Unlock Gallery / CG / ASMR");
-                Line(ref y, "F6",  "Sober Up (drunk = 0)");
-                Line(ref y, "F7",  "Unlock Steam Achievements");
-                Line(ref y, "F9",  "FULL UNLOCK (all at once)");
-                Line(ref y, "F10", "Toggle This Help");
-                Line(ref y, "",    "");
-                Line(ref y, "AUTO", "SpendMoney -> AddMoney (always on)");
+                Line(ref y, "Ctrl+F1",  "Max Money (9,999,999,999)");
+                Line(ref y, "Ctrl+F2",  "Max Likability (all characters)");
+                Line(ref y, "Ctrl+F3",  "Free Bar (reset charges + VIP)");
+                Line(ref y, "Ctrl+F4",  "Reset Gambling Count");
+                Line(ref y, "Ctrl+F5",  "Unlock Gallery / CG / ASMR");
+                Line(ref y, "Ctrl+F6",  "Sober Up (drunk = 0)");
+                Line(ref y, "Ctrl+F7",  "Unlock Steam Achievements");
+                Line(ref y, "Ctrl+F8",  "CLEAR Steam Achievements");
+                Line(ref y, "Ctrl+F9",  "FULL UNLOCK (all at once)");
+                Line(ref y, "Ctrl+F10", "Toggle This Help");
+                Line(ref y, "",         "");
+                Line(ref y, "AUTO",     "SpendMoney -> AddMoney (always on)");
 
                 string status = GameDataRef != null ? "GameData: OK" : "GameData: waiting...";
                 _textStyle.normal.textColor = GameDataRef != null ? Color.green : Color.red;
-                GUI.Label(new Rect(18, y + 4, 440, 22), status, _textStyle);
+                GUI.Label(new Rect(18, y + 4, 480, 22), status, _textStyle);
                 _textStyle.normal.textColor = Color.white;
             }
 
@@ -84,9 +88,9 @@ namespace BunnyGarden2Cheat
         private void Line(ref float y, string key, string desc)
         {
             _textStyle.normal.textColor = Color.cyan;
-            GUI.Label(new Rect(18, y, 55, 22), key, _textStyle);
+            GUI.Label(new Rect(18, y, 80, 22), key, _textStyle);
             _textStyle.normal.textColor = Color.white;
-            GUI.Label(new Rect(78, y, 380, 22), desc, _textStyle);
+            GUI.Label(new Rect(102, y, 390, 22), desc, _textStyle);
             y += 24;
         }
 
@@ -103,7 +107,7 @@ namespace BunnyGarden2Cheat
 
         private void ShowMsg(string msg) { _lastMsg = msg; _msgTimer = 3f; }
 
-        // ─── F9: Full Unlock ──────────────────────────────────────
+        // ─── Ctrl+F9: Full Unlock ─────────────────────────────────
         private void ApplyFullUnlock()
         {
             ApplyMaxMoney();
@@ -112,11 +116,10 @@ namespace BunnyGarden2Cheat
             ApplyResetGamble();
             ApplyUnlockGallery();
             ApplySoberUp();
-            UnlockSteamAchievements();
             Plugin.Log.LogInfo("[Cheat] === FULL UNLOCK COMPLETE ===");
         }
 
-        // ─── F1: Max Money ────────────────────────────────────────
+        // ─── Ctrl+F1: Max Money ───────────────────────────────────
         private void ApplyMaxMoney()
         {
             if (GameDataRef == null) { ShowMsg("GameData not loaded!"); return; }
@@ -138,7 +141,7 @@ namespace BunnyGarden2Cheat
             catch (Exception e) { Plugin.Log.LogError($"[Cheat] MaxMoney: {e}"); }
         }
 
-        // ─── F2: Max Likability ───────────────────────────────────
+        // ─── Ctrl+F2: Max Likability ──────────────────────────────
         private void ApplyMaxLikability()
         {
             if (GameDataRef == null) { ShowMsg("GameData not loaded!"); return; }
@@ -172,7 +175,7 @@ namespace BunnyGarden2Cheat
             catch (Exception e) { Plugin.Log.LogError($"[Cheat] MaxLikability: {e}"); }
         }
 
-        // ─── F3: Free Bar ─────────────────────────────────────────
+        // ─── Ctrl+F3: Free Bar ────────────────────────────────────
         private void ApplyFreeBar()
         {
             if (GameDataRef == null) { ShowMsg("GameData not loaded!"); return; }
@@ -197,7 +200,7 @@ namespace BunnyGarden2Cheat
             catch (Exception e) { Plugin.Log.LogError($"[Cheat] FreeBar: {e}"); }
         }
 
-        // ─── F4: Reset Gambling ───────────────────────────────────
+        // ─── Ctrl+F4: Reset Gambling ──────────────────────────────
         private void ApplyResetGamble()
         {
             if (GameDataRef == null) { ShowMsg("GameData not loaded!"); return; }
@@ -211,37 +214,24 @@ namespace BunnyGarden2Cheat
             catch (Exception e) { Plugin.Log.LogError($"[Cheat] ResetGamble: {e}"); }
         }
 
-        // ─── F5: Unlock Gallery ───────────────────────────────────
+        // ─── Ctrl+F5: Unlock Gallery ──────────────────────────────
         private void ApplyUnlockGallery()
         {
             try
             {
-                var savesType = typeof(GameData).Assembly.GetType("GB.Save.Saves");
                 var saveDataType = typeof(GameData).Assembly.GetType("GB.Save.SaveData");
-
-                if (savesType == null || saveDataType == null)
-                {
-                    Plugin.Log.LogWarning("[Cheat] Save types not found");
-                    return;
-                }
-
-                var asmrMethod = AccessTools.Method(saveDataType, "SetASMRUnlockAll");
-                var richMethod = AccessTools.Method(saveDataType, "UnlockRichMode");
+                if (saveDataType == null) { Plugin.Log.LogWarning("[Cheat] SaveData type not found"); return; }
 
                 SetAllExtraUnlockStates(saveDataType, "m_eventCGUnlockState");
                 SetAllExtraUnlockStates(saveDataType, "m_ASMRUnlockState");
                 SetAllExtraUnlockStates(saveDataType, "m_minigameUnlockState");
-
-                var clearField = AccessTools.Field(saveDataType, "m_clearRoute");
-                var sensitiveField = AccessTools.Field(saveDataType, "m_isSensitiveMode");
-                var richField = AccessTools.Field(saveDataType, "m_unlockRichMode");
 
                 Plugin.Log.LogInfo("[Cheat] Gallery/CG/ASMR unlock attempted");
             }
             catch (Exception e) { Plugin.Log.LogError($"[Cheat] UnlockGallery: {e}"); }
         }
 
-        // ─── F6: Sober Up ─────────────────────────────────────────
+        // ─── Ctrl+F6: Sober Up ────────────────────────────────────
         private void ApplySoberUp()
         {
             if (GameDataRef == null) { ShowMsg("GameData not loaded!"); return; }
@@ -274,7 +264,7 @@ namespace BunnyGarden2Cheat
             catch (Exception e) { Plugin.Log.LogError($"[Cheat] SoberUp: {e}"); }
         }
 
-        // ─── F7: Steam Achievements ──────────────────────────────
+        // ─── Ctrl+F7: Unlock Steam Achievements ──────────────────
         private void UnlockSteamAchievements()
         {
             try
@@ -303,6 +293,37 @@ namespace BunnyGarden2Cheat
                 Plugin.Log.LogInfo($"[Cheat] Steam: {unlocked} new achievements unlocked (total: {count})");
             }
             catch (Exception e) { Plugin.Log.LogError($"[Cheat] SteamAchievements: {e}"); }
+        }
+
+        // ─── Ctrl+F8: CLEAR Steam Achievements ───────────────────
+        private void ClearSteamAchievements()
+        {
+            try
+            {
+                if (!SteamAPI.IsSteamRunning()) { ShowMsg("Steam not running!"); return; }
+
+                SteamUserStats.RequestCurrentStats();
+                uint count = SteamUserStats.GetNumAchievements();
+                int cleared = 0;
+
+                for (uint i = 0; i < count; i++)
+                {
+                    string name = SteamUserStats.GetAchievementName(i);
+                    if (string.IsNullOrEmpty(name)) continue;
+
+                    bool isUnlocked;
+                    SteamUserStats.GetAchievement(name, out isUnlocked);
+                    if (isUnlocked)
+                    {
+                        SteamUserStats.ClearAchievement(name);
+                        cleared++;
+                    }
+                }
+
+                SteamUserStats.StoreStats();
+                Plugin.Log.LogInfo($"[Cheat] Steam: {cleared} achievements CLEARED (total: {count})");
+            }
+            catch (Exception e) { Plugin.Log.LogError($"[Cheat] ClearAchievements: {e}"); }
         }
 
         // ─── Utility ──────────────────────────────────────────────
@@ -337,7 +358,6 @@ namespace BunnyGarden2Cheat
             {
                 var field = AccessTools.Field(saveDataType, fieldName);
                 if (field == null) return;
-
                 Plugin.Log.LogInfo($"[Cheat] Would unlock {fieldName} (requires SaveData instance)");
             }
             catch { }
@@ -352,7 +372,6 @@ namespace BunnyGarden2Cheat
         static bool Prefix(GameData __instance, long x, bool immediate)
         {
             __instance.AddMoney(x, immediate);
-            Plugin.Log.LogInfo($"[Cheat] SpendMoney intercepted: +{x:N0} (was -{x:N0})");
             return false;
         }
     }
@@ -410,6 +429,23 @@ namespace BunnyGarden2Cheat
         {
             __result = false;
             return false;
+        }
+    }
+
+    [HarmonyPatch(typeof(GameData), "AddBarCharge")]
+    public static class BarChargePatch
+    {
+        static bool Prefix(GameData __instance)
+        {
+            var field = AccessTools.Field(typeof(GameData), "m_barCharge");
+            var reactive = field?.GetValue(__instance);
+            if (reactive != null)
+            {
+                var valueProp = AccessTools.Property(reactive.GetType(), "Value");
+                var current = (int)valueProp.GetValue(reactive);
+                if (current >= 5) return false;
+            }
+            return true;
         }
     }
 }

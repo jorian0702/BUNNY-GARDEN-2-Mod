@@ -24,7 +24,7 @@ namespace BunnyGarden2Cheat
             go.hideFlags = HideFlags.HideAndDontSave;
             go.AddComponent<CheatController>();
 
-            Log.LogInfo("[BG2Cheat] Ready! Press F10 for help.");
+            Log.LogInfo("[BG2Cheat] Ready! Press Ctrl+F10 for help.");
         }
     }
 
