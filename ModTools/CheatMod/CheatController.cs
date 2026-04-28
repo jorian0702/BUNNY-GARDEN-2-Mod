@@ -527,17 +527,7 @@ namespace BunnyGarden2Cheat
     [HarmonyPatch(typeof(GameData), "AddBarCharge")]
     public static class BarChargePatch
     {
-        static bool Prefix(GameData __instance)
-        {
-            var f = AccessTools.Field(typeof(GameData), "m_barCharge");
-            var rx = f?.GetValue(__instance);
-            if (rx != null)
-            {
-                int cur = (int)AccessTools.Property(rx.GetType(), "Value").GetValue(rx);
-                if (cur >= 5) return false;
-            }
-            return true;
-        }
+        static bool Prefix() { return false; }
     }
 
     /// <summary>
@@ -560,13 +550,12 @@ namespace BunnyGarden2Cheat
 
         static IEnumerable<MethodBase> TargetMethods()
         {
-            var enter = AccessTools.Method(typeof(ConversationChoice), "Enter",
-                new[] { typeof(MSGID), typeof(MSGID) });
-            var enter2 = AccessTools.Method(typeof(ConversationChoice), "Enter2",
-                new[] { typeof(MSGID), typeof(MSGID), typeof(List<MSGID>), typeof(List<MSGID>) });
-
-            if (enter != null) yield return enter;
-            if (enter2 != null) yield return enter2;
+            foreach (var m in typeof(ConversationChoice).GetMethods(
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
+            {
+                if (m.Name == "Enter" || m.Name == "Enter2")
+                    yield return m;
+            }
         }
 
         static void Postfix(ConversationChoice __instance)
