@@ -23,6 +23,8 @@ changelog.txt
 # Build artifacts
 ModTools/CheatMod/bin/
 ModTools/CheatMod/obj/
+ModTools/ApiDump/bin/
+ModTools/ApiDump/obj/
 ModTools/BepInEx_win_x64.zip
 
 # IDE
