@@ -233,7 +233,7 @@ namespace BunnyGarden2Cheat
             HelpLine(ref y, "Ctrl+F12", "Toggle Item Coloring (Drink/Food)");
             y += 4;
             HelpLine(ref y, "AUTO", "SpendMoney -> AddMoney (always on)");
-            HelpLine(ref y, "AUTO", "Bar never closes / Gambling unlimited");
+            HelpLine(ref y, "AUTO", "Gambling unlimited");
             HelpLine(ref y, "AUTO", "Green=Fav / Yellow=Vogue / Red=Dislike");
 
             string s = GameDataRef != null ? "GameData: OK" : "GameData: waiting...";
@@ -312,14 +312,11 @@ namespace BunnyGarden2Cheat
             if (GameDataRef == null) return;
             try
             {
-                var addMethod = AccessTools.Method(typeof(GameData), "AddLikability");
                 for (int i = 0; i < 6; i++)
                 {
-                    var charId = (CharID)i;
-                    float cur = GameDataRef.GetLikability(charId);
-                    float need = 100f - cur;
-                    if (need > 0f && addMethod != null)
-                        addMethod.Invoke(GameDataRef, new object[] { charId, need });
+                    var pcd = GameDataRef.CharData((CharID)i);
+                    pcd.Likability = 100f;
+                    pcd.DayLikability = 100f;
                 }
             }
             catch (Exception e) { Plugin.Log.LogError($"[Cheat] MaxLik: {e}"); }
@@ -364,18 +361,13 @@ namespace BunnyGarden2Cheat
             try
             {
                 AccessTools.Field(typeof(GameData), "m_drunkPlayer")?.SetValue(GameDataRef, 0f);
-                var setDrunk = AccessTools.Method(typeof(GameData), "SetDrunk")
-                            ?? AccessTools.Method(typeof(GameData), "SetCastDrunk");
-                if (setDrunk != null)
+                for (int i = 0; i < 6; i++)
                 {
-                    for (int i = 0; i < 6; i++)
-                    {
-                        try { setDrunk.Invoke(GameDataRef, new object[] { (CharID)i, 0f }); }
-                        catch { }
-                    }
+                    var pcd = GameDataRef.CharData((CharID)i);
+                    pcd.Drunk = 0f;
                 }
             }
-            catch (Exception e) { Plugin.Log.LogError($"[Cheat] {e}"); }
+            catch (Exception e) { Plugin.Log.LogError($"[Cheat] SoberUp: {e}"); }
         }
 
         private void UnlockSteamAchievements()
@@ -518,17 +510,6 @@ namespace BunnyGarden2Cheat
         static bool Prefix(ref bool __result) { __result = false; return false; }
     }
 
-    [HarmonyPatch(typeof(GameData), "IsCloseBar")]
-    public static class BarClosePatch
-    {
-        static bool Prefix(ref bool __result) { __result = false; return false; }
-    }
-
-    [HarmonyPatch(typeof(GameData), "AddBarCharge")]
-    public static class BarChargePatch
-    {
-        static bool Prefix() { return false; }
-    }
 
     /// <summary>
     /// Conversation choices: mark correct answers with ★, wrong with ▼
